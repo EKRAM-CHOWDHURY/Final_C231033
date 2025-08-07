@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Introduction to Programming",
+    "description": "Learn the basics of programming using Python.",
+    "instructor": "Dr. Mahmud Hasan",
+    "video_url": "https://www.youtube.com/embed/kqtD5dpn9C8"
+  },
+  {
+    "title": "Web Development Fundamentals",
+    "description": "HTML, CSS, JavaScript essentials for building websites.",
+    "instructor": "Ms. Nusrat Jahan",
+    "video_url": "https://www.youtube.com/embed/3JluqTojuME"
+  },
+  {
+    "title": "Data Structures & Algorithms",
+    "description": "Understand how to organize and process data efficiently.",
+    "instructor": "Dr. Arif Hossain",
+    "video_url": "https://www.youtube.com/embed/8hly31xKli0"
+  }
+]

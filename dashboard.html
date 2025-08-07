@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - IIUC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-gray-100 min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-white px-6 py-4 shadow-md flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-700">IIUC Dashboard</h1>
+      <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Logout</button>
+    </nav>
+
+    <!-- Courses Section -->
+    <main class="p-6">
+      <h2 class="text-2xl font-semibold text-gray-700 mb-6">Available Courses</h2>
+      <div id="course-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      checkAuth("student");
+
+      fetch("courses.json")
+        .then(res => res.json())
+        .then(data => {
+          const container = document.getElementById("course-list");
+          data.forEach(course => {
+            const card = document.createElement("div");
+            card.className = "bg-white p-4 rounded shadow hover:shadow-lg";
+            card.innerHTML = `
+              <h3 class="text-xl font-bold text-blue-800">${course.title}</h3>
+              <p class="text-gray-600 text-sm my-2">${course.description}</p>
+              <p class="text-sm font-medium">Instructor: ${course.instructor}</p>
+              <div class="aspect-video mt-2">
+                <iframe src="${course.video_url}" class="w-full h-full" allowfullscreen></iframe>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        });
+    </script>
+  </body>
+</html>
